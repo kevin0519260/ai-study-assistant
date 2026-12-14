@@ -1,0 +1,229 @@
+ 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Study Assistant</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #0f172a;
+    color: white;
+    margin: 0;
+    padding: 30px 20px;
+}
+
+.container {
+    max-width: 850px;
+    margin: auto;
+}
+
+h1 {
+    color: #60a5fa;
+    text-align: center;
+}
+
+.subtitle {
+    text-align: center;
+    color: #94a3b8;
+    margin-bottom: 30px;
+}
+
+.card {
+    background: #1e293b;
+    padding: 25px;
+    border-radius: 15px;
+    margin-bottom: 20px;
+}
+
+textarea {
+    width: 100%;
+    min-height: 180px;
+    background: #0f172a;
+    color: white;
+    border: 1px solid #475569;
+    border-radius: 8px;
+    padding: 15px;
+    font-size: 16px;
+    resize: vertical;
+}
+
+button {
+    background: #2563eb;
+    color: white;
+    border: none;
+    padding: 13px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 15px;
+    margin-top: 10px;
+}
+
+button:hover {
+    background: #1d4ed8;
+}
+
+#output {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    background: #0f172a;
+    padding: 15px;
+    border-radius: 8px;
+    line-height: 1.6;
+}
+
+footer {
+    text-align: center;
+    color: #94a3b8;
+    font-size: 14px;
+    margin-top: 30px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>AI Study Assistant</h1>
+
+<p class="subtitle">
+    Learn smarter with artificial intelligence
+</p>
+
+<div class="card">
+    <h2>1. Enter Your Study Material</h2>
+
+    <textarea id="material"
+    placeholder="Paste your lecture notes or study material here..."></textarea>
+
+    <button onclick="generatePrompt()">
+        Generate AI Prompt
+    </button>
+
+    <button onclick="loadExample()">
+        Load Example
+    </button>
+</div>
+
+<div class="card">
+    <h2>2. Generated Prompt</h2>
+
+    <div id="output">
+        Your AI prompt will appear here.
+    </div>
+
+    <button onclick="copyPrompt()">
+        Copy Prompt
+    </button>
+
+    <button onclick="window.open('https://chatgpt.com/', '_blank', 'noopener,noreferrer')">
+        Open ChatGPT
+    </button>
+
+    <p id="status" role="status"></p>
+
+    <p>
+        Copy the generated prompt and paste it into ChatGPT
+        to generate your summary and practice quiz.
+    </p>
+</div>
+
+<div class="card">
+    <h2>3. AI Results</h2>
+
+    <textarea id="results"
+    placeholder="Paste your AI-generated summary and quiz here for review..."></textarea>
+</div>
+
+<div class="card">
+    <h2>About This Project</h2>
+
+    <p>
+        This project uses artificial intelligence to help
+        university students understand lecture materials
+        and prepare for examinations.
+    </p>
+
+    <p>
+        Main AI capability: Text summarization.
+    </p>
+
+    <p>
+        Supporting AI capability: Quiz generation.
+    </p>
+
+    <p>
+        AI-generated information should be checked by
+        the user before being accepted.
+    </p>
+</div>
+
+<footer>
+    <p>Created by Batbayar Anar</p>
+    <p>National Dong Hwa University</p>
+    <p>Introduction to Artificial Intelligence - Final Project</p>
+    <p>Version 1.0</p>
+</footer>
+
+</div>
+
+<script>
+let currentPrompt = "";
+
+function generatePrompt() {
+    const material =
+        document.getElementById("material").value.trim();
+
+    if (!material) {
+        alert("Please enter your study material first.");
+        return;
+    }
+
+    currentPrompt =
+        "You are an AI study assistant.\n\n" +
+        "Summarize the following study material in simple English.\n" +
+        "Create five practice questions with answers.\n\n" +
+        "Study material:\n" + material;
+
+    document.getElementById("output").textContent =
+        currentPrompt;
+
+    document.getElementById("status").textContent = "";
+}
+
+async function copyPrompt() {
+    if (!currentPrompt) {
+        alert("Generate a prompt first.");
+        return;
+    }
+
+    try {
+        await navigator.clipboard.writeText(currentPrompt);
+
+        document.getElementById("status").textContent =
+            "Prompt copied successfully!";
+    } catch (error) {
+        document.getElementById("status").textContent =
+            "Please select and copy the prompt manually.";
+    }
+}
+
+function loadExample() {
+    document.getElementById("material").value =
+        "Artificial intelligence is a field of computer science " +
+        "that enables machines to perform tasks that normally " +
+        "require human intelligence. Machine learning is a subset " +
+        "of AI that allows computers to learn from data. " +
+        "Deep learning uses neural networks with multiple layers.";
+}
+</script>
+
+</body>
+</html>
